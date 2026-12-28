@@ -66,3 +66,11 @@ th, td { padding: 4px 8px; text-align: right; border-bottom: 1px solid var(--lin
 th { font-size: .9rem; font-weight: 600; color: var(--muted); }
 th:first-child, td:first-child { text-align: left; }
 .actions { white-space: nowrap; width: 1%; padding-right: 0; }
+
+dialog { width: min(360px, calc(100vw - 32px)); padding: 20px; color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
+dialog::backdrop { background: rgb(0 0 0 / .6); }
+dialog h2 { margin: 0 0 8px; font-size: 1.3rem; }
+dialog p { margin: 0 0 20px; }
+dialog form { display: flex; gap: 10px; }
+dialog button { flex: 1; }
+.danger { font-weight: 700; color: var(--ink); background: var(--lose); }

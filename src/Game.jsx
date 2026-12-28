@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import ConfirmDialog from './ConfirmDialog.jsx'
 import { getResult, getTotals, parsePoints } from './game.js'
 
 export default function Game({ game, onRounds, onSetup }) {
@@ -6,6 +7,7 @@ export default function Game({ game, onRounds, onSetup }) {
   const empty = players.map(() => '')
   const [points, setPoints] = useState(empty)
   const [editing, setEditing] = useState(null) // индекс исправляемого кона
+  const [dialog, setDialog] = useState(null) // параметры открытого ConfirmDialog
 
   const totals = getTotals(game)
   const result = getResult(game)
@@ -26,13 +28,28 @@ export default function Game({ game, onRounds, onSetup }) {
   }
 
   const remove = (i) => {
-    if (!confirm(`Видалити раунд ${i + 1}?`)) return
-    onRounds(rounds.toSpliced(i, 1))
-    reset()
+    setDialog({
+      title: `Видалити раунд ${i + 1}?`,
+      text: 'Очки цього раунду буде віднято від рахунку.',
+      action: 'Видалити',
+      onConfirm: () => {
+        onRounds(rounds.toSpliced(i, 1))
+        reset()
+      },
+    })
   }
 
   const leave = () => {
-    if (rounds.length === 0 || result || confirm('Закінчити гру? Рахунок буде видалено.')) onSetup()
+    if (rounds.length === 0 || result) {
+      onSetup()
+      return
+    }
+    setDialog({
+      title: 'Закінчити гру?',
+      text: 'Рахунок буде видалено.',
+      action: 'Закінчити',
+      onConfirm: onSetup,
+    })
   }
 
   return (
@@ -138,6 +155,8 @@ export default function Game({ game, onRounds, onSetup }) {
           </div>
         </section>
       )}
+
+      {dialog && <ConfirmDialog {...dialog} onClose={() => setDialog(null)} />}
     </main>
   )
 }
